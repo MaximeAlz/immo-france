@@ -3,7 +3,7 @@ models:
   - name: stg_communes
     columns:
       - name: code_insee
-        tests: [unique, not_null]
+        data_tests: [unique, not_null]
   - name: stg_dvf
     data_tests:
       - dbt_utils.expression_is_true:
@@ -11,9 +11,9 @@ models:
             expression: "length(code_insee) = 5"
     columns:
       - name: date_mutation
-        tests: [not_null]
+        data_tests: [not_null]
       - name: code_insee
-        tests:
+        data_tests:
           - not_null
           - relationships:
               arguments:
@@ -21,3 +21,13 @@ models:
                 field: code_insee
               config:
                 severity: warn
+  - name: stg_insee_filosofi
+    columns:
+      - name: code_insee
+        data_tests: [unique, not_null]
+      - name: taux_pauvrete
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
